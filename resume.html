@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume &mdash; Tyler S. Hoagland</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/flatly/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #f0f2f5;
+    }
+    .resume-shell {
+      max-width: 900px;
+      background: #ffffff;
+      padding: 3rem 3.5rem;
+      margin: 2rem auto;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+      border-radius: 6px;
+    }
+    /* Header */
+    .resume-header {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #18BC9C;
+      margin-bottom: 0.25rem;
+    }
+    .resume-header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #2C3E50;
+      letter-spacing: -0.01em;
+    }
+    .contact-line {
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .contact-line a {
+      color: #18BC9C;
+      text-decoration: none;
+    }
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+    /* Section headings */
+    .r-section {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #2C3E50;
+      border-bottom: 1.5px solid #2C3E50;
+      padding-bottom: 0.25rem;
+      margin-top: 1.6rem;
+      margin-bottom: 0.9rem;
+    }
+    /* Entry rows */
+    .entry {
+      margin-bottom: 1.1rem;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .entry-top .org {
+      font-weight: 700;
+      color: #2C3E50;
+      font-size: 1rem;
+    }
+    .entry-top .location {
+      color: #6c757d;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .entry-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .entry-mid .role {
+      font-style: italic;
+      color: #495057;
+      font-size: 0.95rem;
+    }
+    .entry-mid .dates {
+      color: #6c757d;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    ul.bullets {
+      margin: 0.35rem 0 0 0;
+      padding-left: 1.3rem;
+    }
+    ul.bullets li {
+      font-size: 0.93rem;
+      color: #343a40;
+      margin-bottom: 0.2rem;
+      line-height: 1.5;
+    }
+    /* Print styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .resume-shell { box-shadow: none; margin: 0; padding: 1rem 1.5rem; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark no-print">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Tyler S. Hoagland</a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="resume.html">Resume</a>
+        <a class="nav-link" href="scratch.html">Rock Climbing</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-3">
+    <!-- Print / Download bar -->
+    <div class="d-flex justify-content-end mb-3 no-print">
+      <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+        <i class="fas fa-print me-1"></i>Print / Save as PDF
+      </button>
+    </div>
+
+    <!-- Resume document -->
+    <div class="resume-shell">
+
+      <!-- Header -->
+      <div class="resume-header">
+        <h1>Tyler S. Hoagland</h1>
+        <div class="contact-line mt-2">
+          <a href="tel:8015890007">(801) 589-0007</a>
+          &nbsp;|&nbsp;
+          <a href="mailto:tyhoag@byu.edu">tyhoag@byu.edu</a>
+          &nbsp;|&nbsp;
+          <a href="https://www.linkedin.com/in/tyler-hoagland-9a4ba4223" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/tyler-hoagland-9a4ba4223
+          </a>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="r-section">Education</div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">Brigham Young University &mdash; Marriott School of Business</span>
+          <span class="location">Provo, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Bachelor of Science in Strategic Management, Product Management Emphasis</span>
+          <span class="dates">Apr 2028</span>
+        </div>
+        <ul class="bullets">
+          <li>GPA 3.97 / 4.00 &nbsp;&middot;&nbsp; ACT 32 / 36</li>
+          <li><em>Brigham Young University Scholarship</em>, Academic Half Tuition</li>
+          <li>BYU AI in Business Society Member</li>
+          <li>BYU Finance Society Member</li>
+          <li><em>Bloom X Ballard Center Business for Good Case Competition</em>, First Place</li>
+        </ul>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="r-section">Experience</div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">BYU Ballard Center</span>
+          <span class="location">Provo, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Marketing &amp; Communications Specialist</span>
+          <span class="dates">Mar 2025 &ndash; Jun 2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Evaluated student entrepreneurs for the pre-selection round of a pitch competition vying for $500&ndash;$24,000</li>
+          <li>Interviewed the <em>Peery Business for Good</em> team to gather pertinent information for website rollout</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">Maak Impact</span>
+          <span class="location">Provo, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">On-Campus Intern</span>
+          <span class="dates">Jan 2025 &ndash; Apr 2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Researched donor-growth methods and created a storytelling-based social media plan for a non-profit model</li>
+          <li>Created a financial sustainability plan including market-based solutions and multiple income sources</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">Cutler Swim Lessons</span>
+          <span class="location">Centerville, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Swim Instructor</span>
+          <span class="dates">Summer 2020&ndash;2022, 2024</span>
+        </div>
+        <ul class="bullets">
+          <li>Taught swim techniques and strokes to varying levels of student swimmers (160 students per summer)</li>
+          <li>Demonstrated correct form (freestyle, breaststroke, backstroke) and identified ways to improve student performance</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">Airhoag Snowsports</span>
+          <span class="location">Fruit Heights, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Co-founder &amp; Technician</span>
+          <span class="dates">Winter 2016 &ndash; 2022</span>
+        </div>
+        <ul class="bullets">
+          <li>Managed finances, inventory, and machine operations &mdash; communicated with new and existing customers</li>
+          <li>Tuned, edged, and waxed skis and snowboards; coordinated the pick-up and delivery of snow gear</li>
+        </ul>
+      </div>
+
+      <!-- LEADERSHIP & SERVICE -->
+      <div class="r-section">Leadership &amp; Service</div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">Humanitarian Experience (HXP)</span>
+          <span class="location">C&oacute;rdoba, Argentina</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Volunteer Trip Leader</span>
+          <span class="dates">July 2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Led 37 teenagers ages 16&ndash;19 to build classrooms at a local soup kitchen and non-profit</li>
+          <li>Taught daily devotionals, encouraged cohort camaraderie, and highlighted appreciation for the local culture</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">MyHometown Provo</span>
+          <span class="location">Provo, UT</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Volunteer English Teacher</span>
+          <span class="dates">Aug 2024 &ndash; May 2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Taught English to Hispanic adults, focusing on conversational skills, vocabulary, and practical grammar</li>
+          <li>Fostered a fun and inclusive classroom environment to build confidence and encourage participation</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="org">The Church of Jesus Christ of Latter-day Saints</span>
+          <span class="location">Santiago, Chile</span>
+        </div>
+        <div class="entry-mid">
+          <span class="role">Volunteer Representative</span>
+          <span class="dates">Jul 2022 &ndash; Jul 2024</span>
+        </div>
+        <ul class="bullets">
+          <li>Engaged in leadership training and shared administrative oversight of over 180 full-time representatives</li>
+          <li>Taught and organized lessons on personal growth, relationship building, and how to live a happy life</li>
+        </ul>
+      </div>
+
+      <!-- SKILLS & INTERESTS -->
+      <div class="r-section">Skills &amp; Interests</div>
+
+      <ul class="bullets">
+        <li>Caught a Hail Mary pass to win the Homecoming football game my Senior year</li>
+        <li>Graduated from high school on the lacrosse field before the state semi-final game on local television</li>
+        <li><em>Eagle Scout</em>, Boy Scouts of America &nbsp;&middot;&nbsp; Two-time 6A <em>Academic All-State</em></li>
+        <li>Enjoys skiing, wake surfing, basketball, and pickleball &mdash; just entered the world of golf</li>
+      </ul>
+
+    </div><!-- /resume-shell -->
+  </div><!-- /container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Guesser &mdash; Who Said That?</title>
+  <style>
+    /* =============================================
+       All styles self-contained in this file
+       ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #e8e8e8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Navbar ---------- */
+    .app-nav {
+      background: rgba(0,0,0,0.35);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+    }
+    .app-nav .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .app-nav a {
+      color: #9e9e9e;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .app-nav a:hover { color: #fff; }
+
+    /* ---------- App container ---------- */
+    .app-container {
+      flex: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      width: 100%;
+    }
+
+    /* ---------- Start screen ---------- */
+    .start-screen {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .start-screen h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+    .start-screen .subtitle {
+      font-size: 1.05rem;
+      color: #9e9e9e;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .tag {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+    .start-btn {
+      padding: 1rem 4rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.65);
+    }
+
+    /* ---------- Score bar ---------- */
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+    .score-item { text-align: center; }
+    .score-item .s-label {
+      font-size: 0.7rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+    }
+    .score-item .s-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .score-item .s-value.gold { color: #fbbf24; }
+
+    /* ---------- Progress bar ---------- */
+    .prog-track {
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px;
+      height: 5px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa);
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+
+    /* ---------- Quote card ---------- */
+    .quote-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .q-label {
+      font-size: 0.72rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+    .quote-text {
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #f3f4f6;
+      text-align: center;
+      font-style: italic;
+    }
+    .quote-text::before { content: '\201C'; }
+    .quote-text::after  { content: '\201D'; }
+    .q-prompt {
+      text-align: center;
+      color: #6b7280;
+      margin-top: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Options grid ---------- */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .opt-btn {
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      color: #e8e8e8;
+      font-size: 0.97rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+      line-height: 1.35;
+      font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-2px);
+    }
+    .opt-btn.correct  { background: rgba(52,211,153,0.25); border-color: #34d399; color: #fff; }
+    .opt-btn.wrong    { background: rgba(239, 68, 68,0.25); border-color: #ef4444; color: #fff; }
+    .opt-btn.revealed { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); opacity: 0.7; }
+    .opt-btn.dimmed   { opacity: 0.3; }
+    .opt-btn:disabled { cursor: default; }
+
+    /* ---------- Reveal panel ---------- */
+    .reveal-panel {
+      display: none;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+      animation: slideUp 0.35s ease-out;
+    }
+    .reveal-panel.r-correct { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.07); }
+    .reveal-panel.r-wrong   { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.05); }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .pts-flash {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+    .pts-flash.correct-txt { color: #34d399; }
+    .pts-flash.wrong-txt   { color: #ef4444; }
+
+    .reveal-body {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    .reveal-img-wrap { flex-shrink: 0; }
+    .reveal-img {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid rgba(255,255,255,0.15);
+    }
+    .reveal-info h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .result-badge {
+      display: inline-block;
+      padding: 0.18rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .result-badge.b-correct { background: #34d399; color: #052e16; }
+    .result-badge.b-wrong   { background: #ef4444; color: #fff; }
+    .reveal-caption {
+      font-size: 0.93rem;
+      color: #d1d5db;
+      font-style: italic;
+      margin-bottom: 0.8rem;
+    }
+    .fun-fact {
+      font-size: 0.87rem;
+      color: #9ca3af;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 0.75rem;
+    }
+    .fun-fact strong { color: #fbbf24; }
+
+    /* ---------- Next button ---------- */
+    .next-btn {
+      display: block;
+      width: 100%;
+      padding: 0.95rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1.25rem;
+      font-family: inherit;
+    }
+    .next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.45);
+    }
+
+    /* ---------- Game over screen ---------- */
+    .game-over {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .game-over h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .final-score {
+      font-size: 5rem;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+    .out-of { color: #6b7280; font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .grade-line { font-size: 1.1rem; color: #d1d5db; margin-bottom: 2rem; }
+    .play-again-btn {
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .play-again-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(99,102,241,0.55);
+    }
+    .back-link {
+      display: block;
+      margin-top: 1.5rem;
+      color: #6b7280;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { color: #fff; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 560px) {
+      .options-grid    { grid-template-columns: 1fr; }
+      .reveal-body     { flex-direction: column; align-items: center; }
+      .start-screen h1 { font-size: 2.1rem; }
+      .quote-text      { font-size: 1.15rem; }
+      .final-score     { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="app-nav">
+    <div class="brand">&#127919; Quote Guesser</div>
+    <a href="scratch.html">&larr; Rock Climbing Page</a>
+  </nav>
+
+  <div class="app-container">
+
+    <!-- ===== START SCREEN ===== -->
+    <div id="start-screen" class="start-screen">
+      <h1>Who Said That?</h1>
+      <p class="subtitle">
+        Philosophers, presidents, and Jedi Masters all walk into a quote&hellip;<br>
+        Can you tell them apart?
+      </p>
+      <div class="tag-cloud">
+        <span class="tag">&#127807; Yoda</span>
+        <span class="tag">&#127752; Albert Einstein</span>
+        <span class="tag">&#128481;&#65039; Socrates</span>
+        <span class="tag">&#128308; Darth Vader</span>
+        <span class="tag">&#128640; Han Solo</span>
+        <span class="tag">&#127981; Shakespeare</span>
+        <span class="tag">&#9997;&#65039; Gandhi</span>
+        <span class="tag">&#9876;&#65039; Obi-Wan Kenobi</span>
+        <span class="tag">&#128218; Confucius</span>
+        <span class="tag">&#43; more surprises</span>
+      </div>
+      <p style="color:#6b7280; font-size:0.9rem; margin-bottom:1.8rem;">
+        15 quotes &middot; 4 choices each &middot; Star Wars characters hiding in every lineup &middot; Silly pictures guaranteed
+      </p>
+      <button class="start-btn" onclick="startGame()">Let&rsquo;s Go &rarr;</button>
+    </div>
+
+    <!-- ===== GAME SCREEN ===== -->
+    <div id="game-screen" style="display:none;">
+      <!-- Score bar -->
+      <div class="score-bar">
+        <div class="score-item">
+          <span class="s-label">Score</span>
+          <span class="s-value" id="score-display">0</span>
+        </div>
+        <div class="score-item">
+          <span class="s-label">Question</span>
+          <span class="s-value" id="qnum-display">1 / 15</span>
+        </div>
+        <div class="score-item">
+          <span class="s-label">Streak &#128293;</span>
+          <span class="s-value gold" id="streak-display">0</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="prog-track">
+        <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+
+      <!-- Quote card -->
+      <div class="quote-card">
+        <div class="q-label" id="q-label">Quote 1 of 15</div>
+        <div class="quote-text" id="quote-text"></div>
+        <p class="q-prompt">&mdash; Who said this?</p>
+      </div>
+
+      <!-- Options -->
+      <div class="options-grid" id="options-grid"></div>
+
+      <!-- Reveal panel -->
+      <div class="reveal-panel" id="reveal-panel">
+        <div class="pts-flash" id="pts-flash"></div>
+        <div class="reveal-body">
+          <div class="reveal-img-wrap">
+            <img id="reveal-img" src="" alt="" class="reveal-img" />
+          </div>
+          <div class="reveal-info">
+            <span id="result-badge" class="result-badge"></span>
+            <h3 id="reveal-author"></h3>
+            <p id="reveal-caption" class="reveal-caption"></p>
+            <p class="fun-fact"><strong>Fun Fact:</strong> <span id="reveal-fact"></span></p>
+          </div>
+        </div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Quote &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ===== GAME OVER ===== -->
+    <div id="game-over" class="game-over">
+      <h2>Game Over!</h2>
+      <div class="final-score" id="final-score">0</div>
+      <p class="out-of">out of 150 points</p>
+      <p class="grade-line" id="grade-line"></p>
+      <button class="play-again-btn" onclick="restartGame()">Play Again &#128260;</button>
+      <a href="scratch.html" class="back-link">&larr; Back to Rock Climbing</a>
+    </div>
+
+  </div><!-- /.app-container -->
+
+  <script>
+    /* ============================================================
+       QUOTE DATA
+       Each entry: text, author, image URL, caption, fun fact,
+       and 4 options (must include author as one of them).
+       Star Wars characters are seeded into options to trick you.
+       ============================================================ */
+    const quotes = [
+      {
+        text: "Do or do not. There is no try.",
+        author: "Yoda",
+        image: "https://robohash.org/yoda-jedi-dagobah-900years?set=set3&size=280x280",
+        caption: "The 900-year-old swamp philosopher! Grammar: questionable. Wisdom: undeniable.",
+        funFact: "Despite standing only 66 cm tall, Yoda trained generations of Jedi for 800 years. As he himself might say: height, matters not.",
+        options: ["Yoda", "Socrates", "Confucius", "Marcus Aurelius"]
+      },
+      {
+        text: "In the middle of every difficulty lies opportunity.",
+        author: "Albert Einstein",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/220px-Albert_Einstein_Head.jpg",
+        caption: "The man who revolutionized physics ALSO had truly legendary hair. These things are connected.",
+        funFact: "Einstein actually failed his university entrance exam the first time. He clearly found the opportunity in that difficulty.",
+        options: ["Albert Einstein", "Yoda", "Winston Churchill", "Han Solo"]
+      },
+      {
+        text: "The unexamined life is not worth living.",
+        author: "Socrates",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrates_Louvre.jpg/220px-Socrates_Louvre.jpg",
+        caption: "Said this at his OWN TRIAL. The jury gave him the death penalty. Socrates remained unbothered.",
+        funFact: "Socrates wrote absolutely nothing. Everything we know about him came through students like Plato, who may have put words in his mouth.",
+        options: ["Socrates", "Aristotle", "Luke Skywalker", "Plato"]
+      },
+      {
+        text: "I find your lack of faith disturbing.",
+        author: "Darth Vader",
+        image: "https://robohash.org/darth-vader-sith-dark-side-empire?set=set3&size=280x280",
+        caption: "HR nightmare. Extremely quotable. 0/10 management technique. Do NOT try this in a meeting.",
+        funFact: "This line is ranked #8 on the American Film Institute's 100 Greatest Movie Quotes list. Pure cinema.",
+        options: ["Darth Vader", "Obi-Wan Kenobi", "Marcus Aurelius", "Friedrich Nietzsche"]
+      },
+      {
+        text: "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+        author: "Nelson Mandela",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/220px-Nelson_Mandela_1994.jpg",
+        caption: "27 years in prison. Then president. Then Nobel Prize. The man truly rose every single time.",
+        funFact: "Nelson Mandela was on the U.S. government's terrorism watch list until 2008. A stunning misclassification.",
+        options: ["Nelson Mandela", "Princess Leia", "Abraham Lincoln", "Maya Angelou"]
+      },
+      {
+        text: "Stay hungry. Stay foolish.",
+        author: "Steve Jobs",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Steve_Jobs_Headshot_2010-CROP_%28cropped_2%29.jpg/220px-Steve_Jobs_Headshot_2010-CROP_%28cropped_2%29.jpg",
+        caption: "Delivered in a black turtleneck. Obviously. This man chose one outfit and never looked back.",
+        funFact: "Jobs was a college dropout who got fired from his own company — then came back and turned it into the most valuable company on Earth. Stay foolish.",
+        options: ["Steve Jobs", "Elon Musk", "Kylo Ren", "Mark Twain"]
+      },
+      {
+        text: "Never tell me the odds.",
+        author: "Han Solo",
+        image: "https://robohash.org/han-solo-millennium-falcon-kessel-run?set=set3&size=280x280",
+        caption: "The coolest space smuggler who ever flew the Kessel Run in less than 12 parsecs. (Look it up.)",
+        funFact: "'Parsec' is a unit of DISTANCE, not time — so Han's boast means he took a shorter, more dangerous route through a cluster of black holes. It's a flex, not a speed claim.",
+        options: ["Han Solo", "Albert Einstein", "Winston Churchill", "Elon Musk"]
+      },
+      {
+        text: "Be the change you wish to see in the world.",
+        author: "Mahatma Gandhi",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/220px-Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+        caption: "Led an entire nation to independence through non-violent protest. Changed the world by being this, exactly.",
+        funFact: "Gandhi was a London-trained lawyer before becoming the face of India's independence movement. Quite a career pivot.",
+        options: ["Mahatma Gandhi", "Mace Windu", "Nelson Mandela", "Ralph Waldo Emerson"]
+      },
+      {
+        text: "The only thing we have to fear is fear itself.",
+        author: "Franklin D. Roosevelt",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/FDR_1944_Color_Portrait.jpg/220px-FDR_1944_Color_Portrait.jpg",
+        caption: "Said this during the Great Depression, while managing polio, while also being president four times. Fear? Not in his vocabulary.",
+        funFact: "FDR used radio 'fireside chats' to speak directly with Americans — the first president to truly master mass media. His approach later inspired every political campaign strategy.",
+        options: ["Franklin D. Roosevelt", "Abraham Lincoln", "Darth Vader", "Winston Churchill"]
+      },
+      {
+        text: "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.",
+        author: "Albert Einstein",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/220px-Albert_Einstein_Head.jpg",
+        caption: "Discovered general relativity AND had this energy. He truly contained multitudes.",
+        funFact: "After Einstein died, a pathologist removed and preserved his brain for study — without his family's knowledge or consent. The universe wept.",
+        options: ["Albert Einstein", "Mark Twain", "Han Solo", "Friedrich Nietzsche"]
+      },
+      {
+        text: "It does not matter how slowly you go as long as you do not stop.",
+        author: "Confucius",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Confucius_Tang_Dynasty.jpg/220px-Confucius_Tang_Dynasty.jpg",
+        caption: "2,500 years of wisdom. No Wi-Fi, no podcasts, no productivity apps. Just pure philosophical vibes.",
+        funFact: "Confucius spent most of his adult life trying and failing to find a ruler who'd implement his ideas. His philosophy became world-famous only after he died. He did not stop.",
+        options: ["Confucius", "Yoda", "Aristotle", "Princess Leia"]
+      },
+      {
+        text: "I am your father.",
+        author: "Darth Vader",
+        image: "https://robohash.org/darth-vader-sith-dark-side-empire?set=set3&size=280x280",
+        caption: "The most iconic plot twist in cinema history. Also a profoundly unconventional parenting approach.",
+        funFact: "The misquote runs deep: the actual line is 'No, I am your father' — almost everyone drops the 'No,' even after 40+ years.",
+        options: ["Darth Vader", "Yoda", "Obi-Wan Kenobi", "Han Solo"]
+      },
+      {
+        text: "In my experience, there is no such thing as luck.",
+        author: "Obi-Wan Kenobi",
+        image: "https://robohash.org/obiwan-kenobi-jedi-master-tatoo ine-desert?set=set3&size=280x280",
+        caption: "Spent 19 years living in a desert hut just to keep an eye on a baby. The galaxy's most committed guardian.",
+        funFact: "Obi-Wan Kenobi is the only character who appears in all nine main Star Wars films in some form — whether alive, as a voice, or as a Force ghost.",
+        options: ["Obi-Wan Kenobi", "Han Solo", "Albert Einstein", "Mahatma Gandhi"]
+      },
+      {
+        text: "Imagination is more important than knowledge.",
+        author: "Albert Einstein",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/220px-Albert_Einstein_Head.jpg",
+        caption: "He developed special relativity by imagining himself riding a beam of light. Imagination: literally wins every time.",
+        funFact: "Einstein developed his famous 'thought experiments' as a teenager, years before he had the mathematics to formally prove any of them.",
+        options: ["Albert Einstein", "Kylo Ren", "Socrates", "Leonardo da Vinci"]
+      },
+      {
+        text: "It is not in the stars to hold our destiny but in ourselves.",
+        author: "William Shakespeare",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Shakespeare.jpg/220px-Shakespeare.jpg",
+        caption: "Wrote 37 plays and 154 sonnets. Without autocorrect. Without spell check. Without a laptop. Absolute madman.",
+        funFact: "Shakespeare invented over 1,700 words we still use today — including 'bedroom', 'generous', 'lonely', 'obscene', and 'uncomfortable'. You're welcome.",
+        options: ["William Shakespeare", "Obi-Wan Kenobi", "Ralph Waldo Emerson", "Friedrich Nietzsche"]
+      }
+    ];
+
+    /* ============================================================
+       GAME STATE
+       ============================================================ */
+    let shuffled = [];
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let answered = false;
+
+    /* Fisher-Yates shuffle */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* ============================================================
+       GAME FLOW
+       ============================================================ */
+    function startGame() {
+      shuffled = shuffle(quotes);
+      idx = 0; score = 0; streak = 0; answered = false;
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('game-over').style.display = 'none';
+      document.getElementById('game-screen').style.display = 'block';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = shuffled[idx];
+      const total = shuffled.length;
+
+      /* Update HUD */
+      document.getElementById('score-display').textContent = score;
+      document.getElementById('qnum-display').textContent = `${idx + 1} / ${total}`;
+      document.getElementById('streak-display').textContent = streak;
+      document.getElementById('q-label').textContent = `Quote ${idx + 1} of ${total}`;
+      document.getElementById('prog-fill').style.width = ((idx / total) * 100) + '%';
+
+      /* Quote text */
+      document.getElementById('quote-text').textContent = q.text;
+
+      /* Shuffle option order */
+      const opts = shuffle(q.options);
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(opt, q);
+        grid.appendChild(btn);
+      });
+
+      /* Hide reveal */
+      const panel = document.getElementById('reveal-panel');
+      panel.style.display = 'none';
+      panel.className = 'reveal-panel';
+    }
+
+    function handleAnswer(choice, q) {
+      if (answered) return;
+      answered = true;
+      const correct = (choice === q.author);
+
+      /* Color the buttons */
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === q.author) {
+          btn.classList.add('correct');
+        } else if (btn.textContent === choice && !correct) {
+          btn.classList.add('wrong');
+        } else {
+          btn.classList.add('dimmed');
+        }
+      });
+
+      /* Score update */
+      let pts = 0;
+      if (correct) {
+        streak++;
+        pts = 10 + (streak >= 3 ? 5 : 0);   /* streak bonus after 3 in a row */
+        score += pts;
+      } else {
+        streak = 0;
+      }
+      document.getElementById('score-display').textContent = score;
+      document.getElementById('streak-display').textContent = streak;
+
+      /* Points flash */
+      const flash = document.getElementById('pts-flash');
+      flash.className = 'pts-flash ' + (correct ? 'correct-txt' : 'wrong-txt');
+      flash.textContent = correct
+        ? (pts > 10 ? `+${pts} \uD83D\uDD25 Streak Bonus!` : `+${pts} \u2713 Correct!`)
+        : '\u2717 Not quite\u2026 the right answer is highlighted above.';
+
+      /* Reveal panel */
+      const panel = document.getElementById('reveal-panel');
+      panel.style.display = 'block';
+      panel.className = 'reveal-panel ' + (correct ? 'r-correct' : 'r-wrong');
+
+      const badge = document.getElementById('result-badge');
+      badge.textContent = correct ? '\u2713 Correct!' : '\u2717 Wrong!';
+      badge.className = 'result-badge ' + (correct ? 'b-correct' : 'b-wrong');
+
+      document.getElementById('reveal-author').textContent = `\u2014 ${q.author}`;
+
+      const img = document.getElementById('reveal-img');
+      img.src = q.image;
+      img.alt = q.author;
+
+      document.getElementById('reveal-caption').textContent = q.caption;
+      document.getElementById('reveal-fact').textContent = q.funFact;
+
+      document.getElementById('next-btn').textContent =
+        idx === shuffled.length - 1 ? 'See Final Score \u2192' : 'Next Quote \u2192';
+    }
+
+    function nextQuestion() {
+      idx++;
+      if (idx >= shuffled.length) {
+        showGameOver();
+      } else {
+        loadQuestion();
+      }
+    }
+
+    function showGameOver() {
+      document.getElementById('game-screen').style.display = 'none';
+      document.getElementById('game-over').style.display = 'block';
+      document.getElementById('final-score').textContent = score;
+
+      const pct = (score / (shuffled.length * 10)) * 100;
+      let grade;
+      if      (pct >= 90) grade = '\uD83C\uDFC6 Jedi Master level. Socrates himself would be proud.';
+      else if (pct >= 75) grade = '\u2B50 Impressive. Han Solo would say you DO know the odds.';
+      else if (pct >= 60) grade = '\uD83D\uDCDA Not bad, young Padawan. Keep reading more books.';
+      else if (pct >= 40) grade = '\uD83D\uDCAB The Force is\u2026 present. But weak.';
+      else                grade = '\uD83D\uDE2C Darth Vader is concerned about your progress.';
+      document.getElementById('grade-line').textContent = grade;
+    }
+
+    function restartGame() {
+      document.getElementById('game-over').style.display = 'none';
+      document.getElementById('start-screen').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Tyler S. Hoagland</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Grayscale fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ─── Base ─────────────────────────────────────────────── */
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: 0.0625em;
+    }
+
+    /* ─── Navbar ────────────────────────────────────────────── */
+    #mainNav {
+      min-height: 3.5rem;
+      background-color: #fff;
+    }
+    #mainNav .navbar-toggler {
+      font-size: 80%;
+      padding: 0.75rem;
+      color: #64a19d;
+      border: 1px solid #64a19d;
+    }
+    #mainNav .navbar-toggler:focus { outline: none; box-shadow: none; }
+    #mainNav .navbar-brand {
+      color: #000;
+      font-family: 'Varela Round', sans-serif;
+      font-weight: 700;
+      padding: 0.9rem 0;
+      letter-spacing: 0.1rem;
+    }
+    @media (min-width: 992px) {
+      #mainNav {
+        padding-top: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+        background-color: transparent;
+        transition: background-color 0.3s ease-in-out;
+      }
+      #mainNav .navbar-brand {
+        padding: 0.5rem 0;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      #mainNav .nav-link {
+        transition: none;
+        padding: 2rem 1.5rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      #mainNav .nav-link:hover { color: rgba(255, 255, 255, 0.75); }
+      #mainNav .nav-link:active { color: #fff; }
+
+      /* Shrunk state (after scrolling off hero) */
+      #mainNav.navbar-shrink { background-color: #fff; }
+      #mainNav.navbar-shrink .navbar-brand { color: #000; }
+      #mainNav.navbar-shrink .nav-link {
+        color: #000;
+        padding: 1.5rem 1.5rem 1.25rem;
+        border-bottom: 0.25rem solid transparent;
+      }
+      #mainNav.navbar-shrink .nav-link:hover { color: #64a19d; }
+      #mainNav.navbar-shrink .nav-link:active { color: #467370; }
+      #mainNav.navbar-shrink .nav-link.active {
+        color: #64a19d;
+        outline: none;
+        border-bottom: 0.25rem solid #64a19d;
+      }
+    }
+
+    /* ─── Buttons ────────────────────────────────────────────── */
+    .btn {
+      box-shadow: 0 0.1875rem 0.1875rem 0 rgba(0, 0, 0, 0.1) !important;
+      padding: 1.25rem 2rem;
+      font-family: 'Varela Round', sans-serif;
+      font-size: 80%;
+      text-transform: uppercase;
+      letter-spacing: 0.15rem;
+      border: 0;
+    }
+    .btn-primary {
+      background-color: #64a19d;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: #50817e;
+    }
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* ─── Hero (Masthead) ────────────────────────────────────── */
+    .masthead {
+      position: relative;
+      width: 100%;
+      min-height: 35rem;
+      padding: 15rem 0;
+      /* Dark gradient over a deep navy — no photo needed */
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.7) 75%,
+        #000 100%
+      ),
+      linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      background-position: center;
+      background-size: cover;
+    }
+    .masthead h1 {
+      font-family: 'Varela Round', sans-serif;
+      font-size: 2.5rem;
+      line-height: 2.5rem;
+      letter-spacing: 0.8rem;
+      text-transform: uppercase;
+      /* Gradient fade-out text effect from Grayscale */
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .masthead h2 {
+      max-width: 20rem;
+      font-size: 1rem;
+    }
+    @media (min-width: 768px) {
+      .masthead h1 { font-size: 4rem; line-height: 4rem; }
+    }
+    @media (min-width: 992px) {
+      .masthead { height: 100vh; padding: 0; }
+      .masthead h1 { font-size: 6.5rem; line-height: 6.5rem; letter-spacing: 0.8rem; }
+      .masthead h2 { max-width: 30rem; font-size: 1.25rem; }
+    }
+
+    /* ─── Section headings ───────────────────────────────────── */
+    .section-heading {
+      font-family: 'Varela Round', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.15rem;
+    }
+    .section-divider {
+      width: 3rem;
+      height: 0.25rem;
+      background-color: #64a19d;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── About (dark gradient — mirrors Grayscale's about-section) */
+    .about-section {
+      padding-top: 8rem;
+      padding-bottom: 5rem;
+      background: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0.8) 100%);
+      color: #fff;
+    }
+    .about-section p { color: rgba(255, 255, 255, 0.7); }
+    /* Stat card on dark bg */
+    .about-section .stat-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 0;
+      border-top: 0.25rem solid #64a19d;
+    }
+    .about-section .stat-card .card-title { color: #64a19d; }
+    .about-section .stat-card li,
+    .about-section .stat-card i { color: rgba(255, 255, 255, 0.8); }
+    .about-section .stat-card .border-bottom { border-color: rgba(255,255,255,0.1) !important; }
+
+    /* ─── Experience (light bg) ──────────────────────────────── */
+    .experience-card {
+      border: 0 !important;
+      border-bottom: 0.25rem solid #64a19d !important;
+      border-radius: 0 !important;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .experience-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    /* ─── Leadership (dark bg — alternating with light) ─────── */
+    .leadership-section {
+      padding: 5rem 0;
+      background-color: #000;
+      color: #fff;
+    }
+    .leadership-section h2 { color: #fff; }
+    .leadership-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 0;
+      border-bottom: 0.25rem solid #64a19d;
+      border-radius: 0;
+      color: #fff;
+    }
+    .leadership-card .card-title { color: #fff; }
+    .leadership-card .text-primary { color: #64a19d !important; }
+    .leadership-card .text-muted { color: rgba(255, 255, 255, 0.4) !important; }
+    .leadership-card small { color: rgba(255, 255, 255, 0.6); }
+
+    /* ─── Skill badges ───────────────────────────────────────── */
+    .skill-badge {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 20px;
+      padding: 0.35rem 0.9rem;
+      margin: 0.2rem;
+      display: inline-block;
+      font-family: 'Varela Round', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+      color: #495057;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    footer {
+      padding: 5rem 0;
+      background-color: #000;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    footer a {
+      color: #64a19d;
+      text-decoration: none;
+    }
+    footer a:hover { color: rgba(100, 161, 157, 0.75); }
+  </style>
+</head>
+<body id="page-top">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+    <div class="container px-4 px-lg-5">
+      <a class="navbar-brand" href="#page-top">Tyler S. Hoagland</a>
+      <button class="navbar-toggler navbar-toggler-right" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
+        aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        Menu
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#leadership">Leadership</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Rock Climbing</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (Masthead) -->
+  <header class="masthead" id="hero">
+    <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+      <div class="d-flex justify-content-center">
+        <div class="text-center">
+          <p class="text-white-50 mb-3" style="font-family:'Varela Round',sans-serif; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.3em;">
+            BYU Marriott School of Business
+          </p>
+          <h1 class="mx-auto my-0">Tyler S. Hoagland</h1>
+          <h2 class="text-white-50 mx-auto mt-2 mb-5">
+            Strategic Management &amp; Product Management &nbsp;&middot;&nbsp; Class of 2028
+          </h2>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="resume.html" class="btn btn-primary">
+              <i class="fas fa-file-alt me-2"></i>View Resume
+            </a>
+            <a href="mailto:tyhoag@byu.edu" class="btn btn-outline-light">
+              <i class="fas fa-envelope me-2"></i>Email Me
+            </a>
+            <a href="https://www.linkedin.com/in/tyler-hoagland-9a4ba4223"
+               target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+              <i class="fab fa-linkedin me-2"></i>LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about-section text-center" id="about">
+    <div class="container px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center mb-5">
+        <div class="col-lg-8 text-start">
+          <h2 class="section-heading mb-2">About Me</h2>
+          <div class="section-divider"></div>
+          <p class="lead">
+            I'm a business student at BYU's Marriott School, pursuing a degree in Strategic Management
+            with a Product Management emphasis. I bring a rare combination of entrepreneurial experience,
+            cross-cultural leadership, and a bias toward getting things done.
+          </p>
+          <p>
+            From co-founding a snowsports business at 16, to leading 37 volunteers abroad in Argentina,
+            to evaluating early-stage startups at the BYU Ballard Center — I've learned that the best
+            way to understand a problem is to get your hands dirty solving it. I'm driven by product
+            thinking, strategic communication, and creating genuine value for people.
+          </p>
+          <p>
+            Outside of class, you'll find me rock climbing, skiing, wake surfing, or on the pickleball court.
+          </p>
+        </div>
+        <div class="col-lg-4 mt-4 mt-lg-0">
+          <div class="card stat-card h-100">
+            <div class="card-body text-start">
+              <h5 class="card-title mb-3">At a Glance</h5>
+              <ul class="list-unstyled mb-0">
+                <li class="py-2 border-bottom">
+                  <i class="fas fa-university me-2" style="color:#64a19d;"></i>
+                  BYU Marriott School of Business
+                </li>
+                <li class="py-2 border-bottom">
+                  <i class="fas fa-graduation-cap me-2" style="color:#64a19d;"></i>
+                  Strategic Management · PM Emphasis
+                </li>
+                <li class="py-2 border-bottom">
+                  <i class="fas fa-star me-2" style="color:#64a19d;"></i>
+                  GPA: 3.97 / 4.00
+                </li>
+                <li class="py-2 border-bottom">
+                  <i class="fas fa-calendar me-2" style="color:#64a19d;"></i>
+                  Expected Graduation: Apr 2028
+                </li>
+                <li class="py-2">
+                  <i class="fas fa-map-marker-alt me-2" style="color:#64a19d;"></i>
+                  Provo, Utah
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="py-5 bg-light" id="experience">
+    <div class="container px-4 px-lg-5">
+      <h2 class="section-heading mb-2">Experience</h2>
+      <div class="section-divider"></div>
+      <div class="row g-4">
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm experience-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <h5 class="card-title mb-0">Marketing &amp; Communications Specialist</h5>
+                  <p class="fw-semibold mb-0" style="color:#64a19d;">BYU Ballard Center</p>
+                </div>
+                <span class="badge bg-secondary ms-2 text-nowrap">Mar–Jun 2025</span>
+              </div>
+              <p class="text-muted small mb-2">Provo, UT</p>
+              <ul class="small mb-0">
+                <li>Evaluated student entrepreneurs competing for $500–$24,000 in pitch funding</li>
+                <li>Interviewed the <em>Peery Business for Good</em> team for website rollout</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm experience-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <h5 class="card-title mb-0">On-Campus Intern</h5>
+                  <p class="fw-semibold mb-0" style="color:#64a19d;">Maak Impact</p>
+                </div>
+                <span class="badge bg-secondary ms-2 text-nowrap">Jan–Apr 2025</span>
+              </div>
+              <p class="text-muted small mb-2">Provo, UT</p>
+              <ul class="small mb-0">
+                <li>Built a storytelling-based social media strategy and donor-growth plan</li>
+                <li>Created a multi-source financial sustainability plan for a non-profit model</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm experience-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <h5 class="card-title mb-0">Co-founder &amp; Technician</h5>
+                  <p class="fw-semibold mb-0" style="color:#64a19d;">Airhoag Snowsports</p>
+                </div>
+                <span class="badge bg-secondary ms-2 text-nowrap">2016–2022</span>
+              </div>
+              <p class="text-muted small mb-2">Fruit Heights, UT</p>
+              <ul class="small mb-0">
+                <li>Managed finances, inventory, and machine operations from age 16</li>
+                <li>Coordinated ski and snowboard tune-up delivery logistics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm experience-card">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div>
+                  <h5 class="card-title mb-0">Swim Instructor</h5>
+                  <p class="fw-semibold mb-0" style="color:#64a19d;">Cutler Swim Lessons</p>
+                </div>
+                <span class="badge bg-secondary ms-2 text-nowrap">2020–2024</span>
+              </div>
+              <p class="text-muted small mb-2">Centerville, UT</p>
+              <ul class="small mb-0">
+                <li>Taught swim techniques to 160+ students per summer</li>
+                <li>Coached freestyle, breaststroke, backstroke, and improved student performance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-4">
+        <a href="resume.html" class="btn btn-primary">Full Resume &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership (dark — alternates with light Experience above) -->
+  <section class="leadership-section" id="leadership">
+    <div class="container px-4 px-lg-5">
+      <h2 class="section-heading mb-2">Leadership &amp; Service</h2>
+      <div class="section-divider"></div>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card leadership-card h-100 p-3 text-center">
+            <div class="card-body">
+              <div class="display-4 mb-2">🌎</div>
+              <h5 class="card-title">Volunteer Trip Leader</h5>
+              <p class="text-primary small fw-semibold mb-1">Humanitarian Experience (HXP)</p>
+              <p class="text-muted small">Córdoba, Argentina · July 2025</p>
+              <p class="small">Led 37 teenagers to build classrooms at a local soup kitchen and non-profit.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card leadership-card h-100 p-3 text-center">
+            <div class="card-body">
+              <div class="display-4 mb-2">📚</div>
+              <h5 class="card-title">Volunteer English Teacher</h5>
+              <p class="text-primary small fw-semibold mb-1">MyHometown Provo</p>
+              <p class="text-muted small">Provo, UT · Aug 2024–May 2025</p>
+              <p class="small">Taught conversational English to Hispanic adults in an inclusive classroom.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card leadership-card h-100 p-3 text-center">
+            <div class="card-body">
+              <div class="display-4 mb-2">✈️</div>
+              <h5 class="card-title">Volunteer Representative</h5>
+              <p class="text-primary small fw-semibold mb-1">The Church of Jesus Christ of Latter-day Saints</p>
+              <p class="text-muted small">Santiago, Chile · Jul 2022–Jul 2024</p>
+              <p class="small">Helped oversee 180+ full-time representatives and led leadership training.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Honors (light) -->
+  <section class="py-5 bg-light" id="skills">
+    <div class="container px-4 px-lg-5">
+      <h2 class="section-heading mb-2">Skills &amp; Honors</h2>
+      <div class="section-divider"></div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="mb-3" style="font-family:'Varela Round',sans-serif; color:#64a19d; text-transform:uppercase; letter-spacing:0.1rem; font-size:0.85rem;">
+            <i class="fas fa-briefcase me-2"></i>Business
+          </h5>
+          <div>
+            <span class="skill-badge">Strategic Planning</span>
+            <span class="skill-badge">Product Management</span>
+            <span class="skill-badge">Market Research</span>
+            <span class="skill-badge">Financial Modeling</span>
+            <span class="skill-badge">Social Media Strategy</span>
+            <span class="skill-badge">Non-Profit Development</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5 class="mb-3" style="font-family:'Varela Round',sans-serif; color:#64a19d; text-transform:uppercase; letter-spacing:0.1rem; font-size:0.85rem;">
+            <i class="fas fa-users me-2"></i>Leadership
+          </h5>
+          <div>
+            <span class="skill-badge">Team Leadership</span>
+            <span class="skill-badge">Cross-cultural Communication</span>
+            <span class="skill-badge">Volunteer Management</span>
+            <span class="skill-badge">Public Speaking</span>
+            <span class="skill-badge">Mentorship</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5 class="mb-3" style="font-family:'Varela Round',sans-serif; color:#64a19d; text-transform:uppercase; letter-spacing:0.1rem; font-size:0.85rem;">
+            <i class="fas fa-trophy me-2"></i>Honors
+          </h5>
+          <div>
+            <span class="skill-badge">Eagle Scout (BSA)</span>
+            <span class="skill-badge">6A Academic All-State ×2</span>
+            <span class="skill-badge">BYU AI in Business Society</span>
+            <span class="skill-badge">BYU Finance Society</span>
+            <span class="skill-badge">Business for Good — 1st Place</span>
+            <span class="skill-badge">BYU Academic Scholarship</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container px-4 px-lg-5">
+      <p class="mb-2">
+        <a href="mailto:tyhoag@byu.edu"><i class="fas fa-envelope me-1"></i>tyhoag@byu.edu</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://www.linkedin.com/in/tyler-hoagland-9a4ba4223" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin me-1"></i>LinkedIn
+        </a>
+        &nbsp;&middot;&nbsp;
+        <a href="tel:8015890007"><i class="fas fa-phone me-1"></i>(801) 589-0007</a>
+      </p>
+      <p class="small mb-0">&copy; 2025 Tyler S. Hoagland &middot; BYU Marriott School of Business</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Grayscale navbar shrink behavior -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const navbarShrink = () => {
+        const nav = document.querySelector('#mainNav');
+        if (!nav) return;
+        nav.classList.toggle('navbar-shrink', window.scrollY !== 0);
+      };
+      navbarShrink();
+      document.addEventListener('scroll', navbarShrink);
+
+      // Collapse mobile menu when a nav link is clicked
+      const toggler = document.querySelector('.navbar-toggler');
+      document.querySelectorAll('#navbarResponsive .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.getComputedStyle(toggler).display !== 'none') toggler.click();
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

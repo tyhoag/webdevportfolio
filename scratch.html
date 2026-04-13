@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Climbing &mdash; Tyler&rsquo;s Scratch Page</title>
+  <!-- Custom stylesheet — written from scratch, no Bootstrap -->
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE HEADER — navigation back to professional pages
+       ============================================================ -->
+  <div class="site-header" id="top">
+    <div class="brand">&#127939; Tyler&rsquo;s Rock Climbing Page</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="app.html">Quote Game</a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       HERO — on-page anchor for "top", jump-links to sections
+       ============================================================ -->
+  <div class="hero">
+    <h1>Rock Climbing</h1>
+    <p>Where gravity is the villain, your fingers are the heroes, and every wall tells a story worth earning.</p>
+    <div class="hero-nav">
+      <a href="#about">About</a>
+      <a href="#types">Disciplines</a>
+      <a href="#gear">Gear</a>
+      <a href="#gallery">Photos</a>
+      <a href="#video">Watch</a>
+      <a href="#data">Data</a>
+      <a href="#app-link">Quote Game</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT WRAPPER
+       ============================================================ -->
+  <div class="main-content">
+
+    <!-- ============================================================
+         ABOUT SECTION — on-page anchor #about
+         ============================================================ -->
+    <div class="content-block anchor-target" id="about">
+      <h2>What Is Rock Climbing?</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            Rock climbing is the sport of ascending natural rock formations or artificial walls, using a
+            combination of physical strength, technique, balance, and problem-solving. It's as much a mental
+            challenge as a physical one &mdash; every route is a puzzle your <span class="hl">entire body
+            has to solve</span>.
+          </p>
+          <p>
+            Whether you&rsquo;re bouldering in a gym on your lunch break or rope-soloing a 3,000-foot
+            granite face in Yosemite, the feeling when you reach the top is <span class="hl-r">incomparable</span>.
+            The sport has exploded in popularity since its Olympic debut at Tokyo 2020, with
+            <span class="hl">over 25 million climbers worldwide</span> and gym memberships growing faster than
+            any other fitness category.
+          </p>
+          <p>
+            I got into climbing because it demands absolute presence &mdash; you simply cannot think about
+            anything else when the next hold is all that stands between you and the ground.
+            Perfect sport for people who love <span class="hl">high-stakes problem solving</span>.
+          </p>
+        </div>
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80"
+            alt="Outdoor rock climber working through a technical sequence on a sunlit cliff"
+            class="climbing-img"
+          />
+          <p class="img-caption">An outdoor climber mid-sequence. Every move counts when the ground is 100 feet below.</p>
+        </div>
+      </div>
+    </div><!-- /#about -->
+
+    <!-- ============================================================
+         TYPES OF CLIMBING — ordered list with nested unordered lists
+         ============================================================ -->
+    <div class="content-block anchor-target" id="types">
+      <h2>Disciplines of Climbing</h2>
+      <p>
+        Rock climbing isn&rsquo;t a single sport &mdash; it&rsquo;s a whole family of disciplines,
+        each with its own culture, skill set, and risk profile. Here&rsquo;s how they break down:
+      </p>
+
+      <!-- REQUIREMENT: ordered list with nested unordered lists -->
+      <ol class="climbing-list">
+        <li>
+          Sport Climbing
+          <ul>
+            <li>Climbers clip pre-placed bolt anchors as they ascend; all focus goes to athletic performance</li>
+            <li>Lead climbing: clip quickdraws from the bottom up; a fall means dropping past the last bolt</li>
+            <li>Top-rope: safety rope runs through a fixed anchor at the top &mdash; safest introduction</li>
+            <li>Olympic format: speed, bouldering, and lead combine into one combined discipline</li>
+          </ul>
+        </li>
+        <li>
+          Traditional (Trad) Climbing
+          <ul>
+            <li>Climbers place their own removable gear (cams, nuts) into cracks and features as they go</li>
+            <li>The following climber removes all gear &mdash; &ldquo;leave no trace&rdquo; of your protection</li>
+            <li>Multi-pitch trad routes can span thousands of feet and take an entire day</li>
+            <li>Big wall trad: Yosemite&rsquo;s El Capitan &ldquo;The Nose&rdquo; route clocks in at ~2,900 ft</li>
+          </ul>
+        </li>
+        <li>
+          Bouldering
+          <ul>
+            <li>Short, powerful problems climbed without ropes &mdash; just crash pads and spotters below</li>
+            <li>Graded on the V-scale: V0 for beginners up to V17 for the world&rsquo;s elite few</li>
+            <li>Indoor bouldering gyms are the fastest-growing fitness trend in North America</li>
+            <li>Highball bouldering: same deal, but falls from the top can be life-altering &mdash; proceed accordingly</li>
+          </ul>
+        </li>
+        <li>
+          Free Solo Climbing
+          <ul>
+            <li>Ascending alone, without a rope, harness, or any protective equipment whatsoever</li>
+            <li>Alex Honnold free-soloed El Capitan (Freerider, 5.13a) in 3 hours 56 minutes in June 2017</li>
+            <li>The most psychologically demanding athletic achievement imaginable &mdash; one mistake is fatal</li>
+            <li><strong>Not recommended for beginners. Or, honestly, almost anyone.</strong></li>
+          </ul>
+        </li>
+        <li>
+          Indoor / Gym Climbing
+          <ul>
+            <li>The ideal starting point &mdash; controlled environment, color-coded holds, and friendly community</li>
+            <li>Most gyms offer top-rope walls (up to 40 ft), lead walls, and bouldering caves</li>
+            <li>Auto-belay devices let you climb solo without a partner &mdash; great for building fitness fast</li>
+            <li>Gyms are social spaces; the climbing community is notoriously welcoming to newcomers</li>
+          </ul>
+        </li>
+      </ol>
+    </div><!-- /#types -->
+
+    <!-- ============================================================
+         ESSENTIAL GEAR
+         ============================================================ -->
+    <div class="content-block accent anchor-target" id="gear">
+      <h2>Essential Gear</h2>
+      <p>
+        You don&rsquo;t need much to start, but what you do need matters a lot. Here&rsquo;s the
+        starter kit every new climber should know about:
+      </p>
+      <div class="gear-grid">
+        <div class="gear-item">
+          <div class="gear-icon">&#128095;</div>
+          <h4>Climbing Shoes</h4>
+          <p>Tight rubber-soled slippers that use friction to grip smooth rock. Comfort is overrated at first.</p>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">&#129418;</div>
+          <h4>Harness</h4>
+          <p>Worn around waist and thighs; connects you to the rope system via a belay loop.</p>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">&#9973;&#65039;</div>
+          <h4>Helmet</h4>
+          <p>Protects against rockfall and wall impact. Often skipped by ego. Shouldn&rsquo;t be.</p>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">&#9969;&#65039;</div>
+          <h4>Chalk &amp; Chalk Bag</h4>
+          <p>Magnesium carbonate dries sweaty hands for better grip. The climber&rsquo;s best friend.</p>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">&#128279;</div>
+          <h4>Belay Device</h4>
+          <p>Controls rope friction when catching a falling climber. The Grigri (assisted-braking) is gold standard.</p>
+        </div>
+        <div class="gear-item">
+          <div class="gear-icon">&#9881;&#65039;</div>
+          <h4>Carabiners</h4>
+          <p>Rated metal clips that link everything together. Never use a non-locking &lsquo;biner on your harness.</p>
+        </div>
+      </div>
+    </div><!-- /#gear -->
+
+    <!-- ============================================================
+         PHOTO GALLERY — second image (requirement: at least one image)
+         ============================================================ -->
+    <div class="content-block anchor-target" id="gallery">
+      <h2>The View From Up There</h2>
+      <img
+        src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=1000&q=80"
+        alt="Climber high on a granite wall with a sweeping valley far below"
+        class="climbing-img"
+      />
+      <p class="img-caption">
+        High on granite in Yosemite. The exposure below is as breathtaking as the moves above &mdash;
+        and every inch of it was earned, hold by hold.
+      </p>
+      <p style="margin-top: 1rem;">
+        This is the moment that makes every torn callus, every forearm pump, and every early-morning
+        approach worth it. The view from a route is a reward you simply
+        <span class="hl">cannot reach any other way</span>.
+      </p>
+    </div><!-- /#gallery -->
+
+    <!-- ============================================================
+         YOUTUBE VIDEO EMBED — REQUIREMENT
+         Video: Alex Honnold TED Talk "How I climbed a 3,000-foot cliff without ropes"
+         YouTube ID: 6iM6M_7wBMc
+         NOTE: Works when hosted online; won't load from a local file system.
+         ============================================================ -->
+    <div class="content-block anchor-target" id="video">
+      <h2>Watch: Alex Honnold&rsquo;s TED Talk</h2>
+      <p>
+        Alex Honnold is arguably the greatest rock climber who has ever lived. In this
+        TED Talk, he walks through his historic free-solo ascent of El Capitan in Yosemite &mdash;
+        a 3,000-foot granite wall, no ropes, no second chances. It is widely considered one of the
+        greatest individual athletic feats in human history.
+      </p>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/6iM6M_7wBMc"
+          title="Alex Honnold: How I climbed a 3,000-foot vertical cliff without ropes | TED"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="note-text">
+        The embedded video loads when the site is hosted online. Watching locally?
+        <a href="https://www.youtube.com/watch?v=6iM6M_7wBMc" target="_blank" rel="noopener noreferrer">
+          Open on YouTube directly.
+        </a>
+      </p>
+    </div><!-- /#video -->
+
+    <!-- ============================================================
+         TABLEAU EMBED — REQUIREMENT: live, interactive graph
+         Viz: "Causes of Rock Climbing Accidents" by Nate Downer
+         Source: https://public.tableau.com/app/profile/nate.downer/viz/CausesofRockClimbingAccidents/MyRiskFactors
+         ============================================================ -->
+    <div class="content-block accent anchor-target" id="data">
+      <h2>Climbing Accident Data: Know Your Risks</h2>
+      <p>
+        Rock climbing is statistically safer than many people assume &mdash; but understanding
+        <span class="hl-r">why and how accidents happen</span> is exactly what keeps it that way.
+        The interactive Tableau visualization below breaks down the most common causes of climbing
+        accidents and risk factors so you can make smarter decisions before you leave the ground.
+      </p>
+      <div class="tableau-wrapper">
+        <div class="tableauPlaceholder" id="viz1712345678901" style="position: relative;">
+          <noscript>
+            <a href="https://public.tableau.com/app/profile/nate.downer/viz/CausesofRockClimbingAccidents/MyRiskFactors">
+              <img
+                alt="My Risk Factors"
+                src="https://public.tableau.com/static/images/Ca/CausesofRockClimbingAccidents/MyRiskFactors/1_rss.png"
+                style="border: none;"
+              />
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+            <param name="embed_code_version" value="3" />
+            <param name="site_root" value="" />
+            <param name="name" value="CausesofRockClimbingAccidents/MyRiskFactors" />
+            <param name="tabs" value="no" />
+            <param name="toolbar" value="yes" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+          </object>
+        </div>
+        <script type="text/javascript">
+          var divElement = document.getElementById('viz1712345678901');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width = '100%';
+          vizElement.style.height = '620px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+      <p class="note-text">
+        Visualization by Nate Downer &middot;
+        <a href="https://public.tableau.com/app/profile/nate.downer/viz/CausesofRockClimbingAccidents/MyRiskFactors"
+           target="_blank" rel="noopener noreferrer">View on Tableau Public</a>
+      </p>
+    </div><!-- /#data -->
+
+    <!-- ============================================================
+         APP LINK — links to app.html
+         ============================================================ -->
+    <div class="content-block anchor-target" id="app-link">
+      <h2>Take a Break From the Wall</h2>
+      <p>
+        Think you can tell a Stoic philosopher from a Sith Lord? Test your knowledge with my
+        <span class="hl">Quote Guesser</span> game &mdash; inspirational quotes, multiple choice answers,
+        Star Wars characters hiding in the lineup, and <span class="hl-r">very silly pictures</span>
+        when you get one right.
+      </p>
+      <div class="app-cta">
+        <a href="app.html" class="app-cta-btn">&#127919; Play the Quote Guesser &rarr;</a>
+      </div>
+    </div><!-- /#app-link -->
+
+  </div><!-- /.main-content -->
+
+  <!-- ============================================================
+       SITE FOOTER
+       ============================================================ -->
+  <div class="site-footer">
+    <p>Made with chalk dust and a lot of caffeine by Tyler Hoagland</p>
+    <p style="margin-top: 0.4rem;">
+      <a href="index.html">Professional Site</a>
+      &nbsp;&middot;&nbsp;
+      <a href="resume.html">Resume</a>
+      &nbsp;&middot;&nbsp;
+      <a href="app.html">Quote Game</a>
+    </p>
+    <a href="#top" class="back-top">&#8679; Back to Top</a>
+  </div>
+
+</body>
+</html>
